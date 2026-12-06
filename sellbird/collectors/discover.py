@@ -1116,6 +1116,32 @@ class OpenStreetMap(DiscoveryProvider):
         "panader": ['shop=bakery'],
         "clinica": ['amenity=clinic'],
         "clínica": ['amenity=clinic'],
+        # Real estate and the professions around a property deal. OSM carries
+        # these under office=* tags that were already well populated; they were
+        # simply never mapped here, so every real-estate search failed with
+        # "no category" even though Overpass could answer it.
+        "estate agent": ['office=estate_agent'],
+        "real estate": ['office=estate_agent'],
+        "inmobiliaria": ['office=estate_agent'],
+        "imobiliaria": ['office=estate_agent'],
+        "imobiliária": ['office=estate_agent'],
+        "bienes raices": ['office=estate_agent'],
+        "bienes raíces": ['office=estate_agent'],
+        "corredor inmobiliario": ['office=estate_agent'],
+        "property management": ['office=property_management'],
+        "administracion de propiedades": ['office=property_management'],
+        "notar": ['office=notary'],
+        "escriban": ['office=notary'],
+        "financial advisor": ['office=financial_advisor'],
+        "wealth management": ['office=financial_advisor'],
+        "family office": ['office=financial_advisor'],
+        "asesor patrimonial": ['office=financial_advisor'],
+        "constructora": ['office=construction_company', 'craft=builder'],
+        "desarrolladora": ['office=construction_company'],
+        "developer": ['office=construction_company'],
+        "estudio juridico": ['office=lawyer'],
+        "estudio jurídico": ['office=lawyer'],
+        "abogado": ['office=lawyer'],
     }
 
     def _tags(self, term: str) -> list[str]:
